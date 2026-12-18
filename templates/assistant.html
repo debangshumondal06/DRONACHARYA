@@ -1015,7 +1015,7 @@
                                              key: "decision",
                                              keywords: ["store a crop", "storing a crop", "sell now", "selling now", "transport", "process the crop", "processing", "spoilage", "harvest lot", "harvest decision", "compare options", "crop condition", "market price", "storage cost", "expected value", "best market"],
                                              fallback: COPY["en-IN"].decision,
-                                             chips: [{ label: "Compare harvest options", href: "/harvest-decision" }]
+                                             chips: [{ label: "Compare harvest options", href: "{{ url_for('decision.harvest_decision') }}" }]
                                     },
                                     {
                                              key: "greeting",
@@ -1045,7 +1045,7 @@
                                              key: "login",
                                              keywords: ["login", "log in", "sign in", "account", "register", "लॉग इन", "खाता", "নিবন্ধন", "লগ ইন", "உள்நுழைவு", "లాగిన్", "लॉगिन", "લૉગ ઇન", "ಲಾಗಿನ್", "ലോഗിൻ", "ਲੌਗ ਇਨ", "ଲଗଇନ୍"],
                                              fallback: COPY["en-IN"].login,
-                                             chips: [{ label: "Go to Login", href: "login.html" }]
+                                             chips: [{ label: "Go to Login", href: "{{ url_for('login') }}" }]
                                     },
                                     {
                                              key: "soil",

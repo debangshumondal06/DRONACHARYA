@@ -1382,7 +1382,7 @@
     document
       .getElementById('dronacharyaAiHelpButton')
       .addEventListener('click', function () {
-        window.location.href = 'assistant.html';
+        window.location.href = "{{ url_for('assistant') }}";
       });
   </script>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
