@@ -1,0 +1,72 @@
+<header class="topbar site-topbar">
+  <a class="brand-mark" href="{{ url_for('home') }}" aria-label="DRONACHARYA home">
+    <span class="brand-glyph" aria-hidden="true">D</span>
+    <span class="brand-text"><span class="brand">DRONACHARYA</span><span class="brand-tagline">Farm decisions, all in one place</span></span>
+  </a>
+
+  {% if session.get('user_id') %}
+  <button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-controls="primaryNavigation" aria-expanded="false">
+    <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <nav id="primaryNavigation" class="primary-navigation" aria-label="Main navigation">
+    <ul class="nav-links">
+      <li><a class="{{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}">Overview</a></li>
+      <li><a class="{{ 'active' if request.endpoint == 'decision.harvest_decision' else '' }}" href="{{ url_for('decision.harvest_decision') }}">Harvest decisions</a></li>
+      <li><a class="{{ 'active' if request.endpoint == 'estimate_yield' else '' }}" href="{{ url_for('estimate_yield') }}">Yield outlook</a></li>
+      <li><a class="{{ 'active' if request.endpoint == 'climate_market' else '' }}" href="{{ url_for('climate_market') }}">Climate &amp; market</a></li>
+      <li><a class="{{ 'active' if request.endpoint == 'field_visit' else '' }}" href="{{ url_for('field_visit') }}">Field visits</a></li>
+      <li><a class="{{ 'active' if request.endpoint == 'assistant' else '' }}" href="{{ url_for('assistant') }}">Assistant</a></li>
+      <li><a class="{{ 'active' if request.endpoint == 'store' else '' }}" href="{{ url_for('store') }}">Marketplace</a></li>
+      <li><a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">Reports</a></li>
+    </ul>
+    <div class="header-actions">
+      <a class="nav-secondary" href="{{ url_for('estimate_yield') }}">New estimate <span aria-hidden="true">＋</span></a>
+      <a class="nav-primary" href="{{ url_for('decision.harvest_decision') }}">Compare options <span aria-hidden="true">→</span></a>
+      <button class="nav-logout" id="logoutButton" type="button">Sign out</button>
+    </div>
+  </nav>
+  {% else %}
+    <span class="header-status"><i aria-hidden="true"></i> DEMO WORKSPACE</span>
+  {% endif %}
+</header>
+{% if session.get('user_id') %}
+<script>
+  (() => {
+    const header = document.querySelector('.site-topbar');
+    const toggle = document.getElementById('navMenuToggle');
+    const navigation = document.getElementById('primaryNavigation');
+    const logout = document.getElementById('logoutButton');
+    const closeMenu = () => {
+      header.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.querySelector('.menu-label').textContent = 'Menu';
+    };
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      header.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
+    });
+    navigation.addEventListener('click', event => {
+      if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 1120) closeMenu(); });
+    logout.addEventListener('click', async () => {
+      logout.disabled = true;
+      logout.textContent = 'Signing out…';
+      try {
+        const response = await fetch('{{ url_for("logout_api") }}', { method: 'POST', credentials: 'same-origin' });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Sign out failed');
+        location.assign(result.redirect_url || '{{ url_for("login") }}');
+      } catch (_) {
+        logout.disabled = false;
+        logout.textContent = 'Sign out';
+        window.alert('Unable to sign out. Please try again.');
+      }
+    });
+  })();
+</script>
+{% endif %}

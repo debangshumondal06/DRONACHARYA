@@ -731,51 +731,25 @@
                            }
                   }
          </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand-system.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/mark.svg') }}">
 </head>
 
 <body>
          <div class="tricolor-strip"></div>
-         <header class="topbar">
-                  <div class="brand-group">
-                           <div class="emblem" aria-hidden="true">D</div>
-                           <div>
-                                    <span class="brand">DRONACHARYA</span>
-                                    <span class="brand-tagline">Agricultural Field Intelligence Portal ·
-                                             Prototype</span>
-                           </div>
-                  </div>
-                  <select class="lang-select" aria-label="Select language">
-                           <option value="en">English</option>
-                           <option value="hi">हिंदी (Hindi)</option>
-                           <option value="bn">বাংলা (Bengali)</option>
-                           <option value="ta">தமிழ் (Tamil)</option>
-                           <option value="te">తెలుగు (Telugu)</option>
-                           <option value="mr">मराठी (Marathi)</option>
-                           <option value="gu">ગુજરાતી (Gujarati)</option>
-                           <option value="kn">ಕನ್ನಡ (Kannada)</option>
-                           <option value="ml">മലയാളം (Malayalam)</option>
-                           <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-                           <option value="or">ଓଡ଼ିଆ (Odia)</option>
-                           <option value="as">অসমীয়া (Assamese)</option>
-                  </select>
-         </header>
+         {% include '_nav.html' %}
 
          <main class="login-shell">
                   <section class="login-copy">
                            <p class="eyebrow">Field Intelligence for Farmers</p>
-                           <h1>Register your workspace to track crop yield and soil health.</h1>
-                           <p>Access data quality checks, harvest outlook estimates, and region-based crop
-                                    recommendations built for
-                                    your field.</p>
+                           <h1>Create a workspace for better harvest decisions.</h1>
+                           <p>Bring crop condition, storage, weather, logistics and price context together before choosing whether to sell, store, transport or process.</p>
 
                            <div class="info-card">
                                     <span class="icon">i</span>
                                     <div>
-                                             <strong>Why we ask for these details</strong>
-                                             <span>Your ID is used only to create and secure your workspace. Aadhaar and
-                                                      PAN values are
-                                                      validated and stored as one-way hashes — never in plain
-                                                      text.</span>
+                                             <strong>Prototype workspace</strong>
+                                             <span>Use test values only. The login flow is local prototype authentication and must not receive real Aadhaar, PAN, phone or other sensitive personal information.</span>
                                     </div>
                            </div>
 
@@ -789,8 +763,7 @@
                   <section class="login-card" aria-labelledby="loginTitle">
                            <p class="eyebrow">Workspace Access</p>
                            <h2 id="loginTitle">Sign in / Register</h2>
-                           <p class="card-copy">Aadhaar and phone number are required for this development prototype. Email is optional and helps
-                                    you identify the workspace later.</p>
+                           <p class="card-copy">This local prototype requests identity fields to create a workspace. Do not enter real Aadhaar or other sensitive information; use test values only.</p>
 
                            <form id="loginForm" class="login-form" autocomplete="off">
                                     <label for="aadhaar_number">Aadhaar card number <span
@@ -821,7 +794,7 @@
                            </form>
 
                            <div class="helpdesk">
-                                    Need help? Contact the <a href="#">DRONACHARYA support desk</a> — Mon–Sat, 9 AM–6
+                                    Need help? Contact the <a href="{{ url_for('assistant') }}">decision support assistant</a> — Mon–Sat, 9 AM–6
                                     PM.
                            </div>
                   </section>

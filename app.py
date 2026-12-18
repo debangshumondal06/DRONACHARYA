@@ -21,6 +21,9 @@ from recommender import build_recommendations
 from yield_backend import init_db as init_yield_db
 from yield_backend import yield_bp
 from marketplace_backend import marketplace_bp
+from decision_backend import decision_bp, init_decision_db
+from climate_backend import register_climate
+import geniffy_memory
 
 BASE_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = BASE_DIR / "uploads"
@@ -41,10 +44,13 @@ ALLOWED_EXTENSIONS = {"csv"}
 # Its duplicate page route is removed in Section 5 below.
 app.register_blueprint(yield_bp)
 app.register_blueprint(marketplace_bp)
+app.register_blueprint(decision_bp)
+register_climate(app)
 
 with app.app_context():
     init_db()
     init_yield_db()
+    init_decision_db()
 
 
 def allowed_file(filename):
@@ -135,6 +141,12 @@ def estimate_yield_page():
     return render_template("estimate_yield.html")
 
 
+@app.get("/climate-market", endpoint="climate_market")
+@login_required
+def climate_market_page():
+    return render_template("climate.html")
+
+
 @app.get("/field-visit", endpoint="field_visit")
 @login_required
 def field_visit_page():
@@ -184,6 +196,11 @@ def upload_dataset():
             recommendations,
             user_id=session["user_id"],
         )
+        geniffy_memory.remember(
+            session["user_id"],
+            geniffy_memory.note_analysis(original_filename, report, prediction),
+            kind="analysis",
+        )
         return jsonify(
             {
                 "message": "Dataset analyzed successfully.",
@@ -228,7 +245,30 @@ def current_user():
 
 @app.get("/api/health")
 def health():
-    return jsonify({"status": "ok", "application": "DRONACHARYA"})
+    return jsonify(
+        {
+            "status": "ok",
+            "application": "DRONACHARYA",
+            "geniffy": geniffy_memory.is_enabled(),
+        }
+    )
+
+
+@app.post("/api/assistant/memory")
+def assistant_memory():
+    """Answer a farmer's personal question from their Geniffy memory."""
+    payload = request.get_json(silent=True) or {}
+    question = str(payload.get("question", "")).strip()
+    user_id = session.get("user_id")
+
+    if not question:
+        return jsonify({"error": "Please enter a question."}), 400
+    if user_id is None or not geniffy_memory.is_enabled():
+        return jsonify({"answer": None, "source": "geniffy"})
+
+    return jsonify(
+        {"answer": geniffy_memory.ask(user_id, question), "source": "geniffy"}
+    )
 
 
 @app.errorhandler(413)
@@ -279,6 +319,12 @@ def create_field_visit():
         )
         connection.commit()
 
+    geniffy_memory.remember(
+        session["user_id"],
+        geniffy_memory.note_field_visit(payload, request_code),
+        kind="field_visit",
+    )
+
     return jsonify(
         {
             "request_code": request_code,
@@ -286,6 +332,36 @@ def create_field_visit():
             "message": "Field visit request submitted for review.",
         }
     ), 201
+
+# The page templates link to their original static names (index.html, store.html, ...).
+# Redirect those names to the real Flask routes so navigation works everywhere.
+LEGACY_PAGES = {
+    "index.html": "home",
+    "login.html": "login",
+    "field_visit.html": "field_visit",
+    "estimate_yield.html": "estimate_yield",
+    "store.html": "store",
+    "climate.html": "climate_market",
+    "assistant.html": "assistant",
+    "harvest_decision.html": "decision.harvest_decision",
+}
+
+
+def _make_legacy_redirect(endpoint):
+    def redirect_to_page():
+        return redirect(url_for(endpoint))
+
+    return redirect_to_page
+
+
+for _name, _endpoint in LEGACY_PAGES.items():
+    app.add_url_rule(
+        f"/{_name}",
+        endpoint="legacy_" + _endpoint.replace(".", "_"),
+        view_func=_make_legacy_redirect(_endpoint),
+        methods=["GET"],
+    )
+
 
 if __name__ == "__main__":
     app.run(

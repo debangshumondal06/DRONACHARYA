@@ -22,13 +22,16 @@
                            padding: 20px;
                   }
          </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand-system.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/mark.svg') }}">
 </head>
 
-<body data-analysis-id="{{ analysis_id }}">
-         <main>
-                  <p><a href="{{ url_for('home') }}">Back to home</a></p>
-                  <h1 id="title">Analysis dashboard</h1>
-                  <p id="status">Loading analysis…</p>
+<body data-page="analysis" data-analysis-id="{{ analysis_id }}">
+         {% include '_nav.html' %}
+         <main class="analysis-shell">
+                  <p class="analysis-kicker">SUPPORTING SIGNAL / DATA REVIEW</p>
+                  <h1 id="title">Supporting data review</h1>
+                  <p id="status">Loading supporting analysis…</p>
                   <pre id="result" aria-live="polite"></pre>
          </main>
 

@@ -661,3 +661,18 @@ drop trigger if exists crop_profiles_updated_at on crop_profiles;
 create trigger crop_profiles_updated_at before update on crop_profiles for each row execute function set_updated_at();
 
 commit;
+
+-- Harvest Decision runs (sell / store / transport / process analyses)
+CREATE TABLE IF NOT EXISTS decision_runs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES user_accounts(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  persona TEXT NOT NULL CHECK (persona IN ('farmer','aggregator','warehouse','operator')),
+  crop TEXT NOT NULL,
+  quantity_qtl NUMERIC(14,2) NOT NULL CHECK (quantity_qtl > 0),
+  recommended_action TEXT NOT NULL CHECK (recommended_action IN ('SELL','TRANSPORT','STORE','PROCESS')),
+  net_value NUMERIC(16,2),
+  input_json JSONB NOT NULL,
+  result_json JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_decision_runs_user ON decision_runs(user_id, created_at DESC);

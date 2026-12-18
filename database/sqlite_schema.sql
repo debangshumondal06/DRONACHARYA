@@ -218,3 +218,18 @@ CREATE INDEX IF NOT EXISTS idx_market_lookup ON market_observations(commodity_na
 CREATE INDEX IF NOT EXISTS idx_news_crop_time ON agriculture_news_items(crop_code, published_at DESC);
 CREATE INDEX IF NOT EXISTS idx_watchlist_user ON watchlists(user_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_refresh_feed_time ON feed_refresh_logs(feed_name, requested_at DESC);
+
+-- Harvest Decision runs: one row per sell / store / transport / process analysis.
+CREATE TABLE IF NOT EXISTS decision_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    persona TEXT NOT NULL,
+    crop TEXT NOT NULL,
+    quantity_qtl REAL NOT NULL,
+    recommended_action TEXT NOT NULL,
+    net_value REAL,
+    input_json TEXT NOT NULL,
+    result_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_decision_runs_user ON decision_runs(user_id, created_at DESC);

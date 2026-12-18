@@ -5,7 +5,7 @@
          <meta charset="UTF-8">
          <meta name="viewport" content="width=device-width, initial-scale=1.0">
          <meta name="description" content="DRONACHARYA farmer marketplace — buy and sell agricultural produce.">
-         <title>Store | DRONACHARYA — Farmer Marketplace</title>
+         <title>Marketplace | DRONACHARYA</title>
          <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
          <link rel="preconnect" href="https://fonts.googleapis.com">
          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -821,13 +821,13 @@
          <style id="dronacharya-theme-override">
                   /* DRONACHARYA marketplace restyle: preserve markup and links; only change visual language. */
                   :root {
-                           --navy: #2aa955;
-                           --navy-dark: #04ff58;
+                           --navy: #5eeb8a;
+                           --navy-dark: #0b110d;
                            --saffron: #e7c85e;
                            --india-green: #5eeb8a;
                            --white: #eef7f0;
-                           --bg: #20bc54;
-                           --panel: #64dc1e;
+                           --bg: #050806;
+                           --panel: #111a14;
                            --line: rgba(112, 255, 150, .16);
                            --text: #eef7f0;
                            --muted: #8ea297;
@@ -1522,47 +1522,19 @@
                            outline-offset: 4px
                   }
          </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand-system.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/mark.svg') }}">
 </head>
 
 <body>
          <div class="tricolor-strip"></div>
-         <header class="topbar">
-                  <a class="brand-group brand-home-link" href="index.html" aria-label="DRONACHARYA home">
-                           <div class="emblem" aria-hidden="true">D</div>
-                           <div>
-                                    <span class="brand">DRONACHARYA</span><span 
-                                    class="brand-tagline">AGRICULTURE INTELLIGENCE</span></span>
+         {% include '_nav.html' %}
 
-                           </div>
-                  </a>
-                  <div class="topbar-right">
-                           <select class="lang-select" aria-label="Select language">
-                                    <option value="en">English</option>
-                                    <option value="hi">हिंदी (Hindi)</option>
-                                    <option value="bn">বাংলা (Bengali)</option>
-                                    <option value="ta">தமிழ் (Tamil)</option>
-                                    <option value="te">తెలుగు (Telugu)</option>
-                                    <option value="mr">मराठी (Marathi)</option>
-                                    <option value="gu">ગુજરાતી (Gujarati)</option>
-                                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
-                                    <option value="ml">മലയാളം (Malayalam)</option>
-                                    <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-                                    <option value="or">ଓଡ଼ିଆ (Odia)</option>
-                                    <option value="as">অসমীয়া (Assamese)</option>
-                           </select>
-                           <button class="cart-button" id="cartHeaderBtn" type="button">
-                                    CART <span class="cart-count" id="cartCount">0</span>
-                           </button>
-                  </div>
-         </header>
-
-         <nav class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; <span class="current">Store</span></nav>
+         <nav class="breadcrumb"><a href="{{ url_for('home') }}">Home</a> &nbsp;/&nbsp; <span class="current">Store</span></nav>
 
          <section class="role-section">
-                  <h1>Buy and sell farm produce directly</h1>
-                  <p class="lead">Choose how you want to use the marketplace today. You can switch between buying and
-                           selling
-                           at any time — both modes stay open on this page.</p>
+                  <h1>A possible route to market for your produce</h1>
+                  <p class="lead">Use listings as one possible selling channel after comparing net proceeds, timing, transport and quality risk. This prototype does not guarantee buyers, prices, logistics or payment.</p>
 
                   <div class="role-cards">
                            <button class="role-card" data-role="buyer" type="button">
@@ -1634,7 +1606,10 @@
          <section class="panel" id="buyerPanel">
                   <div class="panel-header">
                            <h2>Marketplace — Browse produce</h2>
-                           <button class="switch-role" data-target="seller">Switch to Seller view</button>
+                           <div class="panel-actions">
+                                    <button class="cart-button" id="cartHeaderBtn" type="button" aria-label="View cart">Cart <span class="cart-count" id="cartCount">0</span></button>
+                                    <button class="switch-role" data-target="seller">Switch to Seller view</button>
+                           </div>
                   </div>
 
                   <div class="info-card">

@@ -5,7 +5,7 @@
          <meta charset="UTF-8">
          <meta name="viewport" content="width=device-width, initial-scale=1.0">
          <meta name="description" content="DRONACHARYA — Estimate Yield dashboard.">
-         <title>Estimate Yield | DRONACHARYA</title>
+         <title>Yield Outlook | DRONACHARYA</title>
          <link rel="preconnect" href="https://fonts.googleapis.com">
          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
          <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Playfair+Display:wght@600;700&display=swap"
@@ -939,6 +939,8 @@
                            }
                   }
          </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand-system.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/mark.svg') }}">
 </head>
 
 <body>
@@ -949,49 +951,13 @@
                                     Kendra or agriculture officer</strong> before acting on any recommendation.</span>
          </div>
 
-         <header class="topbar">
-                  <a class="brand-mark" href="index.html">
-                           <span class="brand-glyph" aria-hidden="true">D</span>
-                           <span class="brand-text">
-                                    <span class="brand">DRONACHARYA</span>
-                                    <span class="brand-tagline">Field Intelligence Network</span>
-                           </span>
-                  </a>
-                  <nav>
-                           <ul class="nav-links">
-                                    <li><a href="index.html">Home</a></li>
-                                    <li><a href="field_visit.html">Field Visit</a></li>
-                                    <li><a class="active" href="estimate_yield.html">Estimate Yield</a></li>
-                                    <li><a href="store.html">Store</a></li>
-                           </ul>
-                  </nav>
-                  <div class="nav-controls">
-                           <select class="lang-select" aria-label="Select language">
-                                    <option value="en">English</option>
-                                    <option value="hi">हिंदी (Hindi)</option>
-                                    <option value="bn">বাংলা (Bengali)</option>
-                                    <option value="ta">தமிழ் (Tamil)</option>
-                                    <option value="te">తెలుగు (Telugu)</option>
-                                    <option value="mr">मराठी (Marathi)</option>
-                                    <option value="gu">ગુજરાતી (Gujarati)</option>
-                                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
-                                    <option value="ml">മലയാളം (Malayalam)</option>
-                                    <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-                                    <option value="or">ଓଡ଼ିଆ (Odia)</option>
-                                    <option value="as">অসমীয়া (Assamese)</option>
-                           </select>
-                           <a class="login-btn" href="login.html">Log in</a>
-                           <button class="nav-toggle" aria-label="Open menu">&#9776;</button>
-                  </div>
-         </header>
+         {% include '_nav.html' %}
 
          <main>
                   <div class="page-shell page-head">
                            <p class="eyebrow">ESTIMATE YIELD</p>
-                           <h1>Turn field conditions into a harvest outlook.</h1>
-                           <p>Enter your field's irrigation, area, soil and pH &mdash; or pick your state on the map
-                                    &mdash; and DRONACHARYA builds a confidence-ranged yield report, live, using
-                                    reference agronomy data and real-time weather.</p>
+                           <h1>Estimate the crop volume that may enter your post-harvest plan.</h1>
+                           <p>Estimate a planning range for harvest quantity. Use it as a supporting input for storage capacity, transport trips and processing decisions; verify the estimate against field conditions.</p>
                   </div>
 
                   <div class="page-shell workspace">

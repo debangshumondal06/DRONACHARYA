@@ -79,10 +79,12 @@
     btn.addEventListener("click", () => setPanel(btn.dataset.target));
   });
 
-  cartHeaderBtn.addEventListener("click", () => {
-    setPanel("buyer");
-    window.scrollTo({ top: buyerPanel.offsetTop - 20, behavior: "auto" });
-  });
+  if (cartHeaderBtn) {
+    cartHeaderBtn.addEventListener("click", () => {
+      setPanel("buyer");
+      cartItemsEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
 
   /* ---------------- Fetch + render products (buyer + seller share the same data) ---------------- */
   async function fetchProducts() {
@@ -301,12 +303,13 @@
 
   /* ---------------- Seller: listings table ---------------- */
   function renderSellerTable() {
-    if (allProducts.length === 0) {
+    const ownListings = allProducts.filter((p) => p.seller_contact !== null);
+    if (ownListings.length === 0) {
       sellerListingsBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">No listings yet — add your first one.</td></tr>`;
       return;
     }
 
-    sellerListingsBody.innerHTML = [...allProducts]
+    sellerListingsBody.innerHTML = [...ownListings]
       .sort((a, b) => b.id - a.id)
       .map(
         (p) => `
@@ -341,7 +344,7 @@
   }
 
   function renderSellerStats() {
-    const active = allProducts.filter((p) => p.status === "active");
+    const active = allProducts.filter((p) => p.seller_contact !== null && p.status === "active");
     statActiveListings.textContent = String(active.length);
     statTotalQuantity.textContent = active
       .reduce((sum, p) => sum + Number(p.quantity), 0)
@@ -446,12 +449,13 @@
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not save listing.");
 
-      sellerFormStatus.textContent = editingId
-        ? "Listing updated."
-        : "Listing published to the marketplace.";
-      sellerFormStatus.className = "status-message success";
+      const successMessage = editingId
+        ? "Listing updated and visible in the marketplace."
+        : "Listing published and visible in the marketplace.";
       resetSellerForm();
-      fetchProducts();
+      sellerFormStatus.textContent = successMessage;
+      sellerFormStatus.className = "status-message success";
+      await fetchProducts();
     } catch (err) {
       sellerFormStatus.textContent = err.message;
       sellerFormStatus.className = "status-message error";

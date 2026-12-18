@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DRONACHARYA Harvest Decision: connect crop condition, storage, logistics, price and spoilage signals to the sell, store, transport or process decision.">
+  <title>Harvest Decision | DRONACHARYA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/decision.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand-system.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/mark.svg') }}">
+</head>
+
+<body>
+  {% include '_nav.html' %}
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">HARVEST DECISION INTELLIGENCE</p>
+      <h1>A good crop can still lose money. <em>Decide with every signal in one place.</em></h1>
+      <p class="lead">Crop condition, storage, transport, price and spoilage signals usually sit in separate places.
+        This page brings them together and compares the four things you can do with a harvested lot:
+        <b>sell</b>, <b>store</b>, <b>transport</b> or <b>process</b>.</p>
+      <div class="gap-grid">
+        <div class="gap-card"><b>THE PROBLEM</b><p>Farmers can grow a crop successfully and still lose money through spoilage, storage, transport, timing or market volatility.</p></div>
+        <div class="gap-card"><b>THE ROOT CAUSE</b><p>Condition, storage, logistics, price and spoilage signals are disconnected from the sell / store / transport / process decision.</p></div>
+        <div class="gap-card"><b>BUILT FOR</b><p>Farmers, aggregators, warehouses and agricultural supply-chain operators, each ranked by their own appetite for risk.</p></div>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="single" role="tab">One lot</button>
+      <button class="tab" data-tab="portfolio" role="tab">Many lots <small>aggregators &amp; warehouses</small></button>
+      <button class="tab" data-tab="history" role="tab">Saved decisions</button>
+    </div>
+
+    <!-- ===================== SINGLE LOT ===================== -->
+    <section id="tab-single" class="tab-panel active">
+      <div class="layout">
+        <form id="decisionForm" class="panel form" novalidate>
+          <div class="form-top">
+            <h2>Describe the lot</h2>
+            <div class="top-tools">
+              <select id="exampleSelect" aria-label="Load an example">
+                <option value="">Load an example…</option>
+                <option value="tomato">Tomato glut, no storage (farmer)</option>
+                <option value="wheat">Wheat after harvest (farmer)</option>
+                <option value="onion">Onion in cold storage (aggregator)</option>
+                <option value="warehouse">Part-filled warehouse (operator)</option>
+              </select>
+              <button type="button" id="useYield" class="ghost">Use my latest yield estimate</button>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend><span class="n">1</span> You and the crop</legend>
+            <div class="grid">
+              <label>I am a
+                <select name="persona">
+                  <option value="farmer">Farmer</option>
+                  <option value="aggregator">Aggregator / trader</option>
+                  <option value="warehouse">Warehouse operator</option>
+                  <option value="operator">Supply-chain operator</option>
+                </select></label>
+              <label>Crop
+                <select name="crop" id="cropSelect" required></select></label>
+              <label>Quantity (quintals)<input type="number" name="quantityQtl" min="0.1" step="any" placeholder="e.g. 60" required></label>
+              <label>Cost basis (₹/qtl) <i>optional</i><input type="number" name="costBasisPerQtl" min="0" step="any" placeholder="cost of growing or buying"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">2</span> Crop condition</legend>
+            <div class="grid">
+              <label>Grade
+                <select name="grade"><option>A</option><option selected>B</option><option>C</option></select></label>
+              <label>Moisture % <i id="moistHint"></i><input type="number" name="moisturePct" min="0" max="100" step="any"></label>
+              <label>Visible damage %<input type="number" name="damagePct" min="0" max="100" step="any" placeholder="3"></label>
+              <label>Days since harvest<input type="number" name="daysSinceHarvest" min="0" step="any" placeholder="2"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">3</span> Storage</legend>
+            <div class="grid">
+              <label>Storage available
+                <select name="storageType" id="storageType">
+                  <option value="none">None</option>
+                  <option value="open_yard">Open yard / tarpaulin</option>
+                  <option value="farm_shed">Farm shed</option>
+                  <option value="warehouse">Dry warehouse</option>
+                  <option value="cold_storage">Cold storage</option>
+                </select></label>
+              <label>Space for (quintals)<input type="number" name="storageCapacityQtl" min="0" step="any" placeholder="whole lot"></label>
+              <label>Rent (₹/qtl/month)<input type="number" name="storageCostPerQtlMonth" min="0" step="any" placeholder="typical"></label>
+              <label>Temperature (°C)<input type="number" name="storageTempC" step="any" placeholder="sensor or typical"></label>
+              <label>Humidity (% RH)<input type="number" name="storageHumidityPct" min="0" max="100" step="any" placeholder="sensor or typical"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">4</span> Market price</legend>
+            <div class="grid">
+              <label>Local price today (₹/qtl)<input type="number" name="currentPrice" min="1" step="any" placeholder="e.g. 2300" required></label>
+              <label>Expected in 14 days <i>optional</i><input type="number" name="priceForecast14" min="1" step="any"></label>
+              <label>Expected in 30 days <i>optional</i><input type="number" name="priceForecast30" min="1" step="any"></label>
+              <label>Floor price / MSP <i>optional</i><input type="number" name="msp" min="0" step="any"></label>
+              <label class="wide">Recent daily prices <i>optional, oldest to newest, comma separated</i><input type="text" name="priceSeries" placeholder="2210, 2225, 2240, 2236, 2260"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">5</span> Moving the lot</legend>
+            <div class="grid">
+              <label>Better market price (₹/qtl)<input type="number" name="destinationPrice" min="1" step="any"></label>
+              <label>Distance (km)<input type="number" name="distanceKm" min="0" step="any"></label>
+              <label>Vehicle
+                <select name="transportMode"><option value="tempo">Tempo / mini truck</option><option value="truck" selected>Truck (10 t)</option><option value="reefer">Refrigerated truck</option></select></label>
+              <label>Market fee %<input type="number" name="mandiFeePct" min="0" max="30" step="any" placeholder="2"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">6</span> Weather and cash</legend>
+            <div class="grid">
+              <label>Chance of heavy rain this week (%)<input type="number" name="rainProbabilityPct" min="0" max="100" step="any" placeholder="20"></label>
+              <label>Cash needed within (days)<input type="number" name="cashNeededWithinDays" min="0" step="any" placeholder="not urgent"></label>
+              <label>Cost of capital (% a year)<input type="number" name="interestRatePct" min="0" max="120" step="any" placeholder="12"></label>
+              <label class="check"><input type="checkbox" name="processingAvailable" id="procCheck"> A processing unit is available</label>
+              <label class="proc">Distance to unit (km)<input type="number" name="processingUnitKm" min="0" step="any" placeholder="10"></label>
+              <label class="proc">Processing cost (₹/qtl)<input type="number" name="processingCostPerQtl" min="0" step="any" placeholder="typical"></label>
+            </div>
+          </fieldset>
+
+          <div class="submit-row">
+            <button type="submit" class="primary" id="runBtn">Compare my options</button>
+            <span id="formStatus" class="status" role="status"></span>
+          </div>
+          <p class="fine">Leave a box empty if you don't know it. The result lists every value that was assumed, and the confidence drops accordingly.</p>
+        </form>
+
+        <aside id="results" class="results" aria-live="polite">
+          <div class="placeholder panel">
+            <h3>Your comparison appears here</h3>
+            <p>Fill in what you know and press <b>Compare my options</b>. You will see the best action, what each option is worth after spoilage, storage, transport and fees, how long it is safe to hold, and the prices that would change the answer.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== PORTFOLIO ===================== -->
+    <section id="tab-portfolio" class="tab-panel">
+      <div class="panel">
+        <div class="form-top">
+          <h2>Rank many lots by urgency and value at risk</h2>
+          <div class="top-tools">
+            <select id="pfPersona" aria-label="Role">
+              <option value="aggregator">Aggregator / trader</option>
+              <option value="warehouse">Warehouse operator</option>
+              <option value="operator">Supply-chain operator</option>
+              <option value="farmer">Farmer</option>
+            </select>
+            <button type="button" id="pfSample" class="ghost">Load sample lots</button>
+            <button type="button" id="pfAdd" class="ghost">Add a lot</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="lots" id="lotsTable">
+            <thead><tr><th>Lot</th><th>Crop</th><th>Qty (qtl)</th><th>Local ₹/qtl</th><th>Storage</th><th>Days since harvest</th><th>Moisture %</th><th>Far-market ₹/qtl</th><th>Distance km</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="submit-row">
+          <button type="button" class="primary" id="pfRun">Build the action queue</button>
+          <span id="pfStatus" class="status" role="status"></span>
+        </div>
+      </div>
+      <div id="pfResults"></div>
+    </section>
+
+    <!-- ===================== HISTORY ===================== -->
+    <section id="tab-history" class="tab-panel">
+      <div class="panel">
+        <h2>Saved decisions</h2>
+        <div id="historyList" class="history"></div>
+      </div>
+    </section>
+
+    <p class="disclaimer">DRONACHARYA is a planning aid. Coefficients for spoilage, storage and logistics are illustrative defaults and the figures are only as good as the numbers entered. It is not an official advisory: confirm prices at your mandi and conditions on site before acting.</p>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/decision.js') }}"></script>
+</body>
+
+</html>

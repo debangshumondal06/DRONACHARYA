@@ -691,6 +691,8 @@
                            }
                   }
          </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand-system.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/mark.svg') }}">
 </head>
 
 <body>
@@ -701,36 +703,14 @@
                                     confirm with your local agriculture officer.</strong></span>
          </div>
 
-         <header class="topbar">
-                  <a class="brand-mark" href="index.html">
-                           <span class="brand-glyph" aria-hidden="true">D</span>
-                           <span class="brand-text">
-                                    <span class="brand">DRONACHARYA</span>
-                                    <span class="brand-tagline">Field Intelligence Network</span>
-                           </span>
-                  </a>
-                  <nav>
-                           <ul class="nav-links">
-                                    <li><a href="field_visit.html">Field Visit</a></li>
-                                    <li><a href="yield.html">Estimate Yield</a></li>
-                                    <li><a href="store.html">Store</a></li>
-                           </ul>
-                  </nav>
-                  <div class="nav-controls">
-                           <a class="home-btn" href="index.html"><span aria-hidden="true">&larr;</span>
-                                    Return to HOME</a>
-                           <button class="nav-toggle" aria-label="Open menu">&#9776;</button>
-                  </div>
-         </header>
+         {% include '_nav.html' %}
 
          <main>
                   <div class="page-shell page-head">
                            <div class="page-head-copy">
-                                    <p class="eyebrow">AI FIELD ASSISTANT</p>
+                                    <p class="eyebrow">HARVEST DECISION ASSISTANT</p>
                                     <h1>Ask Dronacharya.</h1>
-                                    <p>Type any question about field visits, yield estimates, soil, irrigation, or the
-                                             store &mdash; Dronacharya answers out loud and helps you find the right
-                                             part of the dashboard.</p>
+                                    <p>Ask about sell, store, transport or process scenarios, or how crop condition, storage, weather and price affect a lot decision. Responses are prototype guidance; confirm numbers with local operators and current market sources.</p>
                            </div>
                   </div>
 
@@ -785,7 +765,7 @@
 
                                     <form class="input-row" id="chatForm">
                                              <input type="text" id="chatInput"
-                                                      placeholder="Ask a question, e.g. &ldquo;How do I estimate my yield?&rdquo;"
+                                                      placeholder="Ask about selling, storing, transport, processing or spoilage risk"
                                                       autocomplete="off">
                                              <button type="submit" class="send-btn">Send</button>
                                     </form>
@@ -833,8 +813,9 @@
 
                            var COPY = {
                                     "en-IN": {
-                                             greeting: "Namaste! I am Dronacharya, your field guidance assistant. Ask me about field visits, yield estimates, soil, irrigation, pH, or the store, and I will help you find your way.",
-                                             fallback: "I can help you navigate Field Visit, Estimate Yield, and the Store, or answer general questions about soil, irrigation, and pH. Please rephrase your question.",
+                                             greeting: "Namaste! I can help you think through a harvest-lot decision. Compare sell, store, transport and process using crop condition, storage, weather, price, cost and spoilage risk. Check current local figures before acting.",
+                                             fallback: "For a harvested lot, compare expected net value—not price alone—across selling now, storing, transporting, and processing. Include crop condition, temperature and weather, time-related spoilage risk, local prices, storage/transport/processing costs, and the time until sale. Enter these figures in Harvest Decision to compare options; verify live prices and costs locally.",
+                                             decision: "Compare expected net value, not price alone: selling now; storing after storage costs and spoilage risk; transporting after freight, time, and destination price; and processing after conversion yield and processing cost. Use crop condition, temperature, weather, and time-to-sale to estimate quality loss. The Harvest Decision page ranks these choices, but confirm current local prices and costs before acting.",
                                              yield: "The Estimate Yield page uses your irrigation, field area, place, soil type, and pH to prepare a harvest report with a confidence range, charts, and a downloadable CSV.",
                                              fieldVisit: "Field Visit lets you record soil condition, crop stage, irrigation status, and visible crop stress for an on-site review.",
                                              store: "The Store lets you browse seeds, fertiliser, and equipment from verified sellers near you.",
@@ -844,7 +825,7 @@
                                              irrigation: "Drip irrigation is usually the most efficient, followed by sprinkler, canal, tubewell, and rainfed farming.",
                                              history: "Your yield reports are saved automatically. Open Estimate Yield to review or download a report.",
                                              language: "Choose your preferred speech language from the language menu.",
-                                             about: "I am Dronacharya, a field guidance assistant for general information about crops, soil, irrigation, and platform services.",
+                                             about: "I am Dronacharya, a harvest-decision assistant. I can help explain sell, store, transport and process choices using crop condition, storage, weather, price, cost and spoilage risk. Check current local figures before acting.",
                                              thanks: "You are welcome. Let me know what you would like to know about your field or yield."
                                     },
                                     "hi-IN": {
@@ -1015,7 +996,7 @@
                            };
 
                            var SUGGESTIONS = {
-                                    "en-IN": ["How do I estimate my yield?", "What irrigation types are supported?", "How do I log a field visit?", "Where can I see my past reports?"],
+                                    "en-IN": ["What should I compare before storing a crop?", "When might transport to another market pay?", "What crop condition details matter?", "How do spoilage and storage cost affect net value?"],
                                     "hi-IN": ["मैं अपनी उपज का अनुमान कैसे लगाऊँ?", "कौन-कौन सी सिंचाई उपलब्ध है?", "फील्ड विजिट कैसे दर्ज करूँ?", "मेरी पुरानी रिपोर्ट कहाँ हैं?"],
                                     "bn-IN": ["আমি কীভাবে ফলন অনুমান করব?", "কোন কোন সেচ পদ্ধতি আছে?", "ফিল্ড ভিজিট কীভাবে নথিভুক্ত করব?", "আমার আগের রিপোর্ট কোথায়?"],
                                     "as-IN": ["মই উৎপাদন কেনেকৈ অনুমান কৰিম?", "কোনবোৰ জলসিঞ্চন পদ্ধতি আছে?", "ফিল্ড ভিজিট কেনেকৈ লিখিম?", "মোৰ পুৰণি প্ৰতিবেদন কʼত আছে?"],
@@ -1031,6 +1012,12 @@
 
                            var INTENTS = [
                                     {
+                                             key: "decision",
+                                             keywords: ["store a crop", "storing a crop", "sell now", "selling now", "transport", "process the crop", "processing", "spoilage", "harvest lot", "harvest decision", "compare options", "crop condition", "market price", "storage cost", "expected value", "best market"],
+                                             fallback: COPY["en-IN"].decision,
+                                             chips: [{ label: "Compare harvest options", href: "/harvest-decision" }]
+                                    },
+                                    {
                                              key: "greeting",
                                              keywords: ["hi", "hello", "hey", "namaste", "namaskar", "नमस्ते", "नमस्कार", "নমস্কার", "নমস্কাৰ", "வணக்கம்", "నమస్కారం", "नमस्कार", "નમસ્તે", "ನಮಸ್ಕಾರ", "നമസ്കാരം", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "ନମସ୍କାର"],
                                              fallback: COPY["en-IN"].greeting,
@@ -1040,19 +1027,19 @@
                                              key: "yield",
                                              keywords: ["yield", "harvest", "estimate", "production", "quintal", "उपज", "पैदावार", "फसल", "ফলন", "উৎপাদন", "மகசூல்", "దిగుబడి", "उत्पादन", "ઉપજ", "ಇಳುವರಿ", "വിളവ്", "ਪੈਦਾਵਾਰ", "ଅମଳ"],
                                              fallback: COPY["en-IN"].yield,
-                                             chips: [{ label: "Open Estimate Yield", href: "yield.html" }]
+                                             chips: [{ label: "Open Estimate Yield", href: "{{ url_for('estimate_yield') }}" }]
                                     },
                                     {
                                              key: "fieldVisit",
                                              keywords: ["field visit", "visit", "log field", "inspect", "site visit", "फील्ड विजिट", "खेत की जाँच", "জমি পরিদর্শন", "পথাৰ পৰিদৰ্শন", "வயல் பார்வை", "ఫీల్డ్ విజిట్", "शेतभेट", "ફીલ્ડ વિઝિટ", "ಫೀಲ್ಡ್ ವಿಸಿಟ್", "ഫീൽഡ് സന്ദർശനം", "ਫੀਲਡ ਵਿਜ਼ਿਟ", "କ୍ଷେତ ପରିଦର୍ଶନ"],
                                              fallback: COPY["en-IN"].fieldVisit,
-                                             chips: [{ label: "Open Field Visit", href: "field_visit.html" }]
+                                             chips: [{ label: "Open Field Visit", href: "{{ url_for('field_visit') }}" }]
                                     },
                                     {
                                              key: "store",
                                              keywords: ["store", "seed", "fertiliser", "fertilizer", "buy", "equipment", "input", "स्टोर", "बीज", "खाद", "দোকান", "বীজ", "সাৰ", "ষ্টোৰ", "விதை", "உரம்", "స్టోర్", "విత్తనాలు", "खत", "बियाणे", "સ્ટોર", "બીજ", "ಅಂಗಡಿ", "ಬೀಜ", "സ്റ്റോർ", "വിത്തുകൾ", "ਸਟੋਰ", "ਬੀਜ", "ଷ୍ଟୋର", "ବିହନ"],
                                              fallback: COPY["en-IN"].store,
-                                             chips: [{ label: "Open Store", href: "store.html" }]
+                                             chips: [{ label: "Open Store", href: "{{ url_for('store') }}" }]
                                     },
                                     {
                                              key: "login",
@@ -1064,7 +1051,7 @@
                                              key: "soil",
                                              keywords: ["soil", "alluvial", "black soil", "laterite", "red soil", "arid", "मिट्टी", "जलोढ़", "काली मिट्टी", "মাটি", "পলিমাটি", "কালো মাটি", "মাটি", "পলসুৱা", "மண்", "வண்டல் மண்", "கருப்பு மண்", "నేల", "ఒండ్రు నేల", "కృష్ణ నేల", "माती", "गाळाची माती", "काळी माती", "માટી", "ગોરાડુ માટી", "કાળી માટી", "ಮಣ್ಣು", "ಮೆಕ್ಕಲು ಮಣ್ಣು", "ಕಪ್ಪು ಮಣ್ಣು", "മണ്ണ്", "എക്കൽ മണ്ണ്", "കറുത്ത മണ്ണ്", "ਮਿੱਟੀ", "ਦੋਮਟ ਮਿੱਟੀ", "ਕਾਲੀ ਮਿੱਟੀ", "ମାଟି", "ପଟୁଆ ମାଟି", "କଳା ମାଟି"],
                                              fallback: COPY["en-IN"].soil,
-                                             chips: [{ label: "Estimate my yield", href: "yield.html" }]
+                                             chips: [{ label: "Estimate my yield", href: "{{ url_for('estimate_yield') }}" }]
                                     },
                                     {
                                              key: "ph",
@@ -1076,13 +1063,13 @@
                                              key: "irrigation",
                                              keywords: ["irrigation", "drip", "sprinkler", "canal", "rainfed", "tubewell", "water", "सिंचाई", "ड्रिप", "नहर", "পেচ", "সেচ", "জলসিঞ্চন", "ড্ৰিপ", "நீர்ப்பாசனம்", "பாசனம்", "నీటిపారుదల", "ड्रिप सिंचन", "सिंचन", "સિંચાઈ", "ટપક", "ನೀರಾವರಿ", "ಹನಿ", "ജലസേചനം", "തുള്ളി", "ਸਿੰਚਾਈ", "ਡ੍ਰਿਪ", "ଜଳସେଚନ", "ଡ୍ରିପ୍"],
                                              fallback: COPY["en-IN"].irrigation,
-                                             chips: [{ label: "Compare on Estimate Yield", href: "yield.html" }]
+                                             chips: [{ label: "Compare on Estimate Yield", href: "{{ url_for('estimate_yield') }}" }]
                                     },
                                     {
                                              key: "history",
                                              keywords: ["history", "past report", "previous", "download", "csv", "इतिहास", "पुरानी रिपोर्ट", "আগের রিপোর্ট", "পুৰণি প্ৰতিবেদন", "வரலாறு", "பழைய அறிக்கை", "చరిత్ర", "పాత నివేదిక", "इतिहास", "जुने अहवाल", "ઇતિહાસ", "જૂના અહેવાલ", "ಇತಿಹಾಸ", "ಹಳೆಯ ವರದಿ", "ചരിത്രം", "പഴയ റിപ്പോർട്ട്", "ਇਤਿਹਾਸ", "ਪੁਰਾਣੀ ਰਿਪੋਰਟ", "ଇତିହାସ", "ପୁରୁଣା ରିପୋର୍ଟ"],
                                              fallback: COPY["en-IN"].history,
-                                             chips: [{ label: "View my reports", href: "yield.html" }]
+                                             chips: [{ label: "View my reports", href: "{{ url_for('estimate_yield') }}" }]
                                     },
                                     {
                                              key: "language",
@@ -1350,6 +1337,31 @@
                                     return best;
                            }
 
+                           function askGeniffyMemory(text) {
+                                    showTyping();
+                                    fetch("/api/assistant/memory", {
+                                             method: "POST",
+                                             credentials: "same-origin",
+                                             headers: { "Content-Type": "application/json" },
+                                             body: JSON.stringify({ question: text })
+                                    }).then(function (response) {
+                                             return response.ok ? response.json() : {};
+                                    }).catch(function () {
+                                             return {};
+                                    }).then(function (data) {
+                                             hideTyping();
+                                             if (data && data.answer) {
+                                                      var reply = String(data.answer);
+                                                      addMessage("assistant", reply, []);
+                                                      lastReply = { key: "geniffy", fallback: reply };
+                                                      lastSpoken = reply;
+                                                      speak(reply);
+                                             } else {
+                                                      addAssistantMessage("fallback", FALLBACK, []);
+                                             }
+                                    });
+                           }
+
                            function respondTo(text) {
                                     showTyping();
                                     window.setTimeout(function () {
@@ -1358,7 +1370,7 @@
                                              if (intent) {
                                                       addAssistantMessage(intent.key, intent.fallback, intent.chips);
                                              } else {
-                                                      addAssistantMessage("fallback", FALLBACK, []);
+                                                      askGeniffyMemory(text);
                                              }
                                     }, 350 + Math.random() * 250);
                            }
@@ -1381,7 +1393,7 @@
 
                            function updateInputPlaceholder() {
                                     var placeholders = {
-                                             "en-IN": "Ask a question, e.g. How do I estimate my yield?",
+                                             "en-IN": "Ask about selling, storing, transport, processing or spoilage risk",
                                              "hi-IN": "सवाल पूछिए, जैसे: मैं अपनी उपज का अनुमान कैसे लगाऊँ?",
                                              "bn-IN": "প্রশ্ন করুন, যেমন: আমি কীভাবে ফলন অনুমান করব?",
                                              "as-IN": "প্ৰশ্ন সোধক, যেনে: মই উৎপাদন কেনেকৈ অনুমান কৰিম?",
@@ -1427,8 +1439,8 @@
 
                            function greet(attemptSpeak) {
                                     addAssistantMessage("greeting", GREETING_EN, [
-                                             { label: "Open Estimate Yield", href: "yield.html" },
-                                             { label: "Open Field Visit", href: "field_visit.html" }
+                                             { label: "Open Estimate Yield", href: "{{ url_for('estimate_yield') }}" },
+                                             { label: "Open Field Visit", href: "{{ url_for('field_visit') }}" }
                                     ]);
                                     if (attemptSpeak && synth) {
                                              window.setTimeout(function () {

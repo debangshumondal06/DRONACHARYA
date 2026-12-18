@@ -1121,6 +1121,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand-system.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/mark.svg') }}">
 </head>
 
 <body>
@@ -1140,57 +1142,20 @@
         Kendra or agriculture officer</strong> before acting on any recommendation.</span>
   </div>
 
-  <header class="topbar">
-    <a class="brand-mark" href="index.html">
-      <span class="brand-glyph" aria-hidden="true">D</span>
-      <span class="brand-text">
-        <span class="brand">DRONACHARYA</span>
-        <span class="brand-tagline">Field Intelligence Network</span>
-      </span>
-    </a>
+  {% include '_nav.html' %}
 
-    <nav>
-      <ul class="nav-links">
-        <li><a class="active" href="index.html">Home</a></li>
-        <li><a href="field_visit.html">Field Visit</a></li>
-        <li><a href="estimate_yield.html">Estimate Yield</a></li>
-        <li><a class="login-btn climate-market-link" href="climate.html">Climate &amp; Market</a>
-        </li>
-        <li><a href="store.html">Store</a></li>
-      </ul>
-    </nav>
-
-    <div class="nav-controls">
-      <select class="lang-select" aria-label="Select language">
-        <option value="en">English</option>
-        <option value="hi">हिंदी (Hindi)</option>
-        <option value="bn">বাংলা (Bengali)</option>
-        <option value="ta">தமிழ் (Tamil)</option>
-        <option value="te">తెలుగు (Telugu)</option>
-        <option value="mr">मराठी (Marathi)</option>
-        <option value="gu">ગુજરાતી (Gujarati)</option>
-        <option value="kn">ಕನ್ನಡ (Kannada)</option>
-        <option value="ml">മലയാളം (Malayalam)</option>
-        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-        <option value="or">ଓଡ଼ିଆ (Odia)</option>
-        <option value="as">অসমীয়া (Assamese)</option>
-      </select>
-      <a class="login-btn" href="login.html">Log in</a>
-      <button class="nav-toggle" aria-label="Open menu">&#9776;</button>
-    </div>
-  </header>
-
-  <main>
+  <main id="main-content">
     <section class="page-shell hero-grid">
       <div class="scanline" aria-hidden="true"></div>
 
       <div class="hero-copy">
-        <p class="eyebrow">AGRICULTURE PREDICTIVE INTELLIGENCE</p>
-        <h1>Read the field before you <em>act on it.</em></h1>
-        <p class="hero-text">DRONACHARYA turns rainfall, soil moisture, temperature,
-          irrigation
-          and past yield records from your region into a clear, explainable outlook
-          &mdash; so the next decision on your field is an informed one.</p>
+        <p class="eyebrow">HARVEST-TO-MARKET INTELLIGENCE</p>
+        <h1>Grow it well. <em>Then don't lose it after harvest.</em></h1>
+        <p class="hero-text">A good crop can still lose money to spoilage, storage, transport,
+          timing or price swings. DRONACHARYA connects crop condition, storage, logistics,
+          price and spoilage signals to the one decision that matters &mdash; whether to
+          <b>sell, store, transport or process</b> &mdash; for farmers, aggregators,
+          warehouses and supply-chain operators.</p>
 
         <div class="principle-box">
           <strong>Decision support, not decision replacement.</strong>
@@ -1198,53 +1163,47 @@
             farmer or planner remains in control.</span>
         </div>
 
-        <div class="journey" aria-label="How DRONACHARYA is used?">
-          <div class="journey-step"><b>STEP 01</b><strong>Field
-              Visit</strong><span>Log soil, crop stage and conditions
-              on-site</span></div>
-          <div class="journey-step"><b>STEP
-              02</b><strong>Verify</strong><span>Cross-check against
-              regional weather and history</span></div>
-          <div class="journey-step"><b>STEP 03</b><strong>Estimate
-              Yield</strong><span>See a range, not a guess, with
-              confidence noted</span></div>
-          <div class="journey-step"><b>STEP
-              04</b><strong>Decide</strong><span>Compare options, then
-              plan inputs via the Store</span></div>
+        <div class="journey" aria-label="How DRONACHARYA is used">
+          <div class="journey-step"><b>STEP 01</b><strong>Describe</strong><span>Enter crop, quantity and condition</span></div>
+          <div class="journey-step"><b>STEP 02</b><strong>Add signals</strong><span>Price, storage, weather and logistics</span></div>
+          <div class="journey-step"><b>STEP 03</b><strong>Compare</strong><span>See net expected value and risk</span></div>
+          <div class="journey-step"><b>STEP 04</b><strong>Choose</strong><span>Sell, store, transport or process</span></div>
         </div>
+        <a class="login-btn climate-market-link" href="{{ url_for('decision.harvest_decision') }}"
+          style="display:inline-block;margin-top:22px">Compare sell, store, transport or process &rarr;</a>
       </div>
 
       <aside class="quick-panel">
         <div class="quick-panel-head">
           <div>
             <p class="eyebrow" style="margin-bottom:6px;">START HERE</p>
-            <h2>Where do you want to begin?</h2>
+            <h2>Start with the lot you need to move.</h2>
           </div>
-          <span class="live-tag"><span class="live-dot" aria-hidden="true"></span>LIVE FEED</span>
+          <span class="live-tag">DECISION WORKSPACE</span>
         </div>
 
         <div class="quick-tiles">
-          <a class="quick-tile" href="field_visit.html">
-            <span class="tile-icon" aria-hidden="true">&#128205;</span>
+          <a class="quick-tile" href="{{ url_for('decision.harvest_decision') }}">
+            <span class="tile-icon" aria-hidden="true">01</span>
             <span class="tile-copy">
-              <strong>Log a Field Visit</strong>
-              <span>Record soil, crop stage and site conditions</span>
+              <strong>Compare the four actions</strong>
+              <span>Estimate net value after cost, time and spoilage risk</span>
             </span>
             <span class="tile-arrow" aria-hidden="true">&rarr;</span>
           </a>
-          <a class="quick-tile" href="estimate_yield.html">
-            <span class="tile-icon" aria-hidden="true">&#128200;</span>
+          <a class="quick-tile" href="{{ url_for('field_visit') }}">
+            <span class="tile-icon" aria-hidden="true">02</span>
             <span class="tile-copy">
-              <strong>Estimate Yield</strong>
-              <span>Get a confidence-ranged harvest outlook</span>
+              <strong>Check crop condition</strong>
+              <span>Capture grade, moisture, damage and days since harvest</span>
             </span>
             <span class="tile-arrow" aria-hidden="true">&rarr;</span>
           </a>
-          <a class="quick-tile" href="store.html">
-            <span class="tile-icon" aria-hidden="true">&#127974;</span>
+          <a class="quick-tile" href="{{ url_for('climate_market') }}">
+            <span class="tile-icon" aria-hidden="true">03</span>
             <span class="tile-copy">
-              <strong>Visit the Store</strong>
-              <span>Source seeds, inputs and equipment nearby</span>
+              <strong>Review climate &amp; market</strong>
+              <span>Use weather and price movement as decision inputs</span>
             </span>
             <span class="tile-arrow" aria-hidden="true">&rarr;</span>
           </a>
@@ -1252,128 +1211,86 @@
 
         <div class="trust-line">
           <span class="mark" aria-hidden="true">&#10003;</span>
-          <span>Built with agricultural extension officers across multiple districts.
-            Available in 12 Indian languages and designed to work on
-            low-bandwidth
-            connections.</span>
+          <span>Use the signals you have. Missing inputs are shown as assumptions, and the final call stays with the farmer or operator.</span>
         </div>
       </aside>
     </section>
-    <section class="section" aria-labelledby="dataset-upload-title">
+    <section class="section decision-intro" aria-labelledby="decision-gap-title">
       <div class="page-shell">
-        <div class="quick-panel">
-          <p class="eyebrow">DATA WORKSPACE</p>
-          <h2 id="dataset-upload-title">Analyze a historical CSV</h2>
-          <p class="hero-text">Upload a small historical dataset to generate a
-            data-quality report,
-            trend baseline, and recommendations.</p>
-
-          <form id="uploadForm" enctype="multipart/form-data">
-            <label for="dataset">CSV file</label>
-            <input id="dataset" name="dataset" type="file" accept=".csv,text/csv" required>
-            <span id="fileLabel">Choose a CSV file</span>
-
-            <label for="target_column">Target column (optional)</label>
-            <input id="target_column" name="target_column" type="text" placeholder="e.g. yield">
-
-            <button id="uploadButton" type="submit">Analyze dataset</button>
-            <p id="uploadStatus" class="status-message" role="status" aria-live="polite"></p>
-          </form>
+        <div class="section-head">
+          <p class="eyebrow">THE DECISION GAP</p>
+          <h2 id="decision-gap-title">A price feed is not a plan.</h2>
+          <p>Market prices, storage access, transport costs and crop condition are usually considered separately. DRONACHARYA compares what each path could leave you with, using one lot and one net-value view.</p>
         </div>
+        <div class="why-grid option-grid">
+          <article class="why-card"><div class="why-icon">01</div><h3>Sell now</h3><p>Secure the local price today and avoid further storage or spoilage exposure.</p></article>
+          <article class="why-card"><div class="why-icon">02</div><h3>Store</h3><p>Compare a later expected price with rent, safe holding time and value lost to spoilage.</p></article>
+          <article class="why-card"><div class="why-icon">03</div><h3>Transport</h3><p>Test whether a stronger destination price survives freight, fees, transit time and loss.</p></article>
+          <article class="why-card"><div class="why-icon">04</div><h3>Process</h3><p>Check whether processing can add enough value to cover conversion and delivery costs.</p></article>
+        </div>
+        <a class="login-btn climate-market-link" href="{{ url_for('decision.harvest_decision') }}" style="display:inline-block;margin-top:22px">Open the harvest decision workspace &rarr;</a>
       </div>
     </section>
     <section class="section">
       <div class="page-shell">
         <div class="section-head">
           <p class="eyebrow">WHY DRONACHARYA?</p>
-          <h2>Built for the field, not the spreadsheet.</h2>
-          <p>Most tools ask farmers to adapt to the software. DRONACHARYA is built
-            around how field decisions actually get made &mdash; on-site,
-            under
-            time pressure, with incomplete information.</p>
+          <h2>Make the cost of waiting visible.</h2>
+          <p>Value can decay while a lot waits for a buyer, a vehicle or a storage slot. The comparison brings crop condition, temperature, weather, price, cost and spoilage probability into the same decision.</p>
         </div>
         <div class="why-grid">
           <div class="why-card">
             <div class="why-icon" aria-hidden="true">&#127760;</div>
-            <h3>Hyperlocal, not generic</h3>
-            <p>Forecasts are grounded in your district's rainfall, soil and
-              cropping history &mdash; not a national average that
-              doesn't reflect your field.</p>
+            <h3>Net value, not headline price</h3>
+            <p>Each pathway accounts for relevant storage, transport, fees, expected loss and timing costs rather than comparing prices alone.</p>
           </div>
           <div class="why-card">
             <div class="why-icon" aria-hidden="true">&#128172;</div>
-            <h3>Speaks your language</h3>
-            <p>Every outlook, alert and recommendation is available in your
-              preferred language, read aloud where literacy is a
-              barrier.</p>
+            <h3>One lot, comparable choices</h3>
+            <p>Sell, store, transport and process are evaluated against the same quantity, condition and market context.</p>
           </div>
           <div class="why-card">
             <div class="why-icon" aria-hidden="true">&#9878;</div>
-            <h3>Transparent, always</h3>
-            <p>Every estimate comes with its confidence range and the factors
-              behind it, so you can judge the advice rather than just
-              trust it.</p>
+            <h3>Assumptions stay visible</h3>
+            <p>When an input is missing, the result discloses the planning default and confidence so the operator can judge the recommendation.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section decision-principle">
       <div class="page-shell">
-        <div class="stats-strip">
-          <div class="stat-cell">
-            <div class="stat-num">48</div>
-            <div class="stat-label">District agriculture offices onboarded
-            </div>
-          </div>
-          <div class="stat-cell">
-            <div class="stat-num">12</div>
-            <div class="stat-label">Indian languages supported</div>
-          </div>
-          <div class="stat-cell">
-            <div class="stat-num">3.2M+</div>
-            <div class="stat-label">Field records analysed to date</div>
-          </div>
-          <div class="stat-cell">
-            <div class="stat-num">24/7</div>
-            <div class="stat-label">Offline-friendly field logging</div>
-          </div>
+        <div class="stats-strip decision-summary">
+          <div class="stat-cell"><div class="stat-num">4</div><div class="stat-label">choices compared: sell · store · transport · process</div></div>
+          <div class="stat-cell"><div class="stat-num">1</div><div class="stat-label">net-value basis after costs and expected losses</div></div>
+          <div class="stat-cell"><div class="stat-num">↑</div><div class="stat-label">revisit the choice when price, weather or condition changes</div></div>
         </div>
       </div>
     </section>
-
     <section class="section">
       <div class="page-shell">
         <div class="section-head">
           <p class="eyebrow">WHAT YOU CAN DO HERE</p>
-          <h2>Three ways to get started.</h2>
+          <h2>Bring better signals into the comparison.</h2>
         </div>
         <div class="service-grid">
           <div class="service-card">
-            <div class="service-num">FIELD VISIT</div>
-            <h3>Log what you see on-site</h3>
-            <p>Record soil condition, crop stage, irrigation and any visible
-              stress directly from your field, even without a network
-              connection.</p>
-            <a class="service-link" href="field_visit.html">Start
-              a field visit <span>&rarr;</span></a>
+            <div class="service-num">CROP CONDITION</div>
+            <h3>Record the lot's condition</h3>
+            <p>Capture grade, moisture, visible damage and harvest timing so spoilage and quality discounts are not an afterthought.</p>
+            <a class="service-link" href="{{ url_for('field_visit') }}">Open field visit tools <span>&rarr;</span></a>
           </div>
           <div class="service-card">
-            <div class="service-num">ESTIMATE YIELD</div>
-            <h3>See a confidence-ranged outlook</h3>
-            <p>Combine your field visit data with regional weather and
-              historical yield patterns to get a harvest range, not a
-              single number.</p>
-            <a class="service-link" href="estimate_yield.html">Estimate my yield
-              <span>&rarr;</span></a>
+            <div class="service-num">WEATHER &amp; PRICE</div>
+            <h3>Check the signals around your lot</h3>
+            <p>Review available weather outlooks and market movements before testing a hold or transport scenario.</p>
+            <a class="service-link" href="{{ url_for('climate_market') }}">Open climate &amp; market <span>&rarr;</span></a>
           </div>
           <div class="service-card">
-            <div class="service-num">STORE</div>
-            <h3>Plan your next input</h3>
-            <p>Browse seeds, fertiliser and equipment matched to your crop
-              and outlook, sourced from verified sellers near you.</p>
-            <a class="service-link" href="store.html">Visit the
-              store <span>&rarr;</span></a>
+            <div class="service-num">YIELD OUTLOOK</div>
+            <h3>Estimate the available volume</h3>
+            <p>Use the yield estimator as a supporting input when planning quantity, capacity, trips or processing.</p>
+            <a class="service-link" href="{{ url_for('estimate_yield') }}">Open yield outlook <span>&rarr;</span></a>
           </div>
         </div>
       </div>
@@ -1381,7 +1298,7 @@
 
     <section class="section">
       <div class="page-shell">
-        <div class="advisory">
+        <div class="advisory" id="responsible-use">
           <span class="mark" aria-hidden="true">&#9432;</span>
           <span>
             <strong>Advisory disclaimer</strong>
@@ -1402,37 +1319,36 @@
     <div class="page-shell footer-grid">
       <div class="footer-brand">
         <span class="brand">DRONACHARYA</span>
-        <p>An agricultural extension initiative bringing field-level weather, soil and
-          yield intelligence to farmers and planners across India.</p>
+        <p>Decision support for moving a harvested lot: sell, store, transport or process after considering value, cost and spoilage risk.</p>
       </div>
       <div class="footer-col">
         <h4>PLATFORM</h4>
         <ul>
-          <li><a href="field_visit.html">Field Visit</a></li>
-          <li><a href="estimate_yield.html">Estimate Yield</a></li>
-          <li><a href="store.html">Store</a></li>
+          <li><a href="{{ url_for('decision.harvest_decision') }}">Harvest decision</a></li>
+          <li><a href="{{ url_for('climate_market') }}">Climate &amp; market</a></li>
+          <li><a href="{{ url_for('assistant') }}">Decision assistant</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>SUPPORT</h4>
         <ul>
-          <li><a href="#">Help Centre</a></li>
-          <li><a href="#">Contact an Officer</a></li>
-          <li><a href="#">Grievance Redressal</a></li>
+          <li><a href="{{ url_for('assistant') }}">Decision support assistant</a></li>
+          <li><a href="{{ url_for('field_visit') }}">Request field support</a></li>
+          <li><a href="{{ url_for('field_visit') }}">Field visit request</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>LEGAL</h4>
         <ul>
-          <li><a href="#">Terms of Use</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Accessibility</a></li>
+          <li><a href="#responsible-use">Prototype limitations</a></li>
+          <li><a href="#responsible-use">Data and decision disclaimer</a></li>
+          <li><a href="#main-content">Back to main content</a></li>
         </ul>
       </div>
     </div>
     <div class="page-shell footer-bottom">
       <span>&copy; 2026 DRONACHARYA &middot; Better cultivation begins with better signals.</span>
-      <span>Content available in 12 Indian languages!</span>
+      <span>Prototype estimates use illustrative defaults where live signals are unavailable.</span>
     </div>
   </footer>
 

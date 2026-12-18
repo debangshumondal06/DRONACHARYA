@@ -125,6 +125,17 @@ def main():
             product["id"] == product_id
             for product in products.get_json()
         )
+        owner_listing = next(
+            product for product in products.get_json() if product["id"] == product_id
+        )
+        assert owner_listing["seller_contact"] == "9876543210"
+        with app.test_client() as anonymous_client:
+            public_listing = next(
+                product
+                for product in anonymous_client.get("/api/products").get_json()
+                if product["id"] == product_id
+            )
+            assert public_listing["seller_contact"] is None
 
         order = client.post(
             "/api/orders",

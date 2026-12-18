@@ -44,6 +44,8 @@ from pathlib import Path
 import requests
 from flask import Blueprint, Response, jsonify, request, session
 
+import geniffy_memory
+
 yield_bp = Blueprint("yield_bp", __name__)
 
 DB_PATH = Path(__file__).resolve().parent / "database" / "dronacharya.db"
@@ -325,6 +327,9 @@ def api_estimate():
 
     session_id = get_session_id()
     report["id"] = save_report(session_id, report)
+    geniffy_memory.remember(
+        session.get("user_id"), geniffy_memory.note_yield(report), kind="yield"
+    )
     return jsonify(report)
 
 

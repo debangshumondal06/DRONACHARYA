@@ -6,7 +6,7 @@
          <meta name="viewport" content="width=device-width, initial-scale=1" />
          <meta name="description"
                   content="DRONACHARYA climate, crop calendar, mandi price and farm intelligence dashboard." />
-         <title>Climate Intelligence | DRONACHARYA</title>
+         <title>Climate &amp; Market Signals | DRONACHARYA</title>
          <link rel="preconnect" href="https://fonts.googleapis.com">
          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
          <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Playfair+Display:wght@600;700&display=swap"
@@ -705,26 +705,19 @@
                            }
                   }
          </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand-system.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/mark.svg') }}">
 </head>
 
 <body>
          <div class="topline"></div>
-         <header class="topbar">
-                  <a class="brand" href="index.html" aria-label="DRONACHARYA home"><span
-                                    class="mark">D</span><span><span class="wordmark">DRONACHARYA</span><small>climate +
-                                             market intelligence</small></span></a>
-                  <div class="top-actions"><a href="estimate_yield.html">Yield estimator</a><a
-                                    href="store.html">Marketplace</a><a href="field_visit.html">Field visit</a>
-                  </div>
-         </header>
+         {% include '_nav.html' %}
          <main class="container">
                   <section class="hero">
                            <div>
                                     <div class="eyebrow">FIELD SIGNALS / 2026</div>
                                     <h1>Read the season.<br><em>Move with the market.</em></h1>
-                                    <p>One working surface for weather indications, crop timing, mandi-price movement,
-                                             and climate news. Select a field location and crop to turn public data into
-                                             a practical planning view.</p>
+                                    <p>Review weather and mandi-price signals that may change whether to sell now, hold, transport or process. Treat every feed as an input to the lot comparison, not a standalone recommendation.</p>
                                     <div class="source-row"><a class="source-pill"
                                                       href="https://mausam.imd.gov.in/responsive/agromet_adv_ser_state_current.php"
                                                       target="_blank" rel="noopener">IMD agromet</a><a
@@ -944,8 +937,8 @@
                            prescription, or price promise. Confirm decisions with local IMD/KVK/agromet advisories and
                            current mandi records.</div>
                   <footer class="foot"><span>DRONACHARYA · climate + market intelligence</span><span><a
-                                             href="index.html">Home</a> · <a href="estimate_yield.html">Yield
-                                             estimator</a> · <a href="store.html">Store</a></span></footer>
+                                             href="{{ url_for('home') }}">Home</a> · <a href="{{ url_for('estimate_yield') }}">Yield
+                                             estimator</a> · <a href="{{ url_for('store') }}">Store</a></span></footer>
          </main>
          <div class="toast" id="toast" role="status" aria-live="polite"></div>
          <script>
@@ -959,7 +952,34 @@
                   function renderChart(days = [], temps = [], rain = []) { const maxT = Math.max(...temps, 35), maxR = Math.max(...rain, 10); el('weatherChart').innerHTML = days.map((d, i) => `<div class="bar-wrap"><div class="bar" title="${temps[i] ?? '—'}°C" style="height:${Math.max(8, (temps[i] || 0) / maxT * 150)}px"></div><div class="bar rain" title="${rain[i] ?? 0}mm" style="height:${Math.max(5, (rain[i] || 0) / maxR * 72)}px"></div><span class="bar-label">${d}</span></div>`).join('') || '<div class="empty">Enter coordinates to load the live 14-day forecast.</div>' }
                   async function loadWeather() { const loc = parseLocation(el('locationInput').value.trim()); if (!loc) { el('weatherStatus').textContent = 'LOCATION NEEDED'; el('weatherState').textContent = 'WEATHER WAITING'; renderChart(); toast('Use latitude, longitude to load weather.'); return } if (Math.abs(loc.lat) > 90 || Math.abs(loc.lon) > 180) { toast('Coordinates are outside valid ranges.'); return } el('weatherStatus').textContent = 'FETCHING'; el('weatherState').textContent = 'WEATHER FETCHING'; try { const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,precipitation_sum&forecast_days=14&timezone=auto`; const res = await fetch(url); if (!res.ok) throw new Error('Weather request failed'); const d = await res.json(); lastWeather = d; const days = d.daily.time.map(x => x.slice(5)); renderChart(days, d.daily.temperature_2m_max, d.daily.precipitation_sum); el('tempStat').textContent = `${Math.round(d.current.temperature_2m)}°`; el('rainStat').textContent = `${Math.round(d.daily.precipitation_sum.slice(0, 7).reduce((a, b) => a + b, 0))}mm`; el('windStat').textContent = `${Math.round(d.current.wind_speed_10m)} km/h`; el('updatedStat').textContent = 'now'; el('weatherLocation').textContent = `${loc.lat.toFixed(4)}, ${loc.lon.toFixed(4)} · ${d.timezone || 'local timezone'}`; el('weatherStatus').textContent = 'LIVE FORECAST'; el('weatherStatus').className = 'status live'; el('weatherState').textContent = 'WEATHER LIVE'; toast('Live weather forecast refreshed.') } catch (e) { el('weatherStatus').textContent = 'WEATHER ERROR'; el('weatherState').textContent = 'WEATHER ERROR'; toast('Weather feed could not be reached. Check the location or network.') } }
                   async function loadMarket() { const endpoint = el('marketEndpoint').value.trim(); if (!endpoint) { el('priceStatus').textContent = 'NO LIVE FEED'; el('marketState').textContent = 'MARKET FEED READY'; return } el('priceStatus').textContent = 'FETCHING'; try { const url = new URL(endpoint, location.href); url.searchParams.set('crop', el('cropSelect').value); url.searchParams.set('state', el('stateSelect').value); const res = await fetch(url); if (!res.ok) throw new Error('Market request failed'); const d = await res.json(); el('priceValue').textContent = d.latest_price != null ? `₹${Number(d.latest_price).toLocaleString('en-IN')}` : '—'; const delta = Number(d.change_percent || 0); el('priceChange').textContent = `${delta >= 0 ? '+' : ''}${delta.toFixed(1)}% vs previous observation`; el('priceChange').className = 'price-change' + (delta < 0 ? ' down' : ''); el('priceMeta').textContent = `${d.market || 'Configured feed'} · ${d.observed_at || 'timestamp unavailable'}`; el('priceStatus').textContent = 'LIVE PRICE'; el('priceStatus').className = 'status live'; el('marketPipeline').textContent = 'Connected to ' + endpoint; const values = Array.isArray(d.series) ? d.series : []; el('priceChart').innerHTML = values.map(v => `<span class="spark" style="height:${Math.max(8, Math.min(76, Number(v) || 0))}px"></span>`).join('') || '<span class="empty">No trend series returned.</span>'; toast('Market feed refreshed.') } catch (e) { el('priceStatus').textContent = 'FEED ERROR'; el('priceMeta').textContent = 'The endpoint did not return the expected normalized JSON.'; toast('Market feed unavailable. Check your backend endpoint.') } }
-                  function renderNews() { const endpoint = localStorage.getItem('dronacharyaNewsEndpoint'); if (!endpoint) return; el('newsStatus').textContent = 'FETCHING'; fetch(endpoint).then(r => r.json()).then(d => { const items = Array.isArray(d.items) ? d.items : []; if (!items.length) return; el('newsFeed').innerHTML = items.slice(0, 6).map((n, i) => `<div class="news"><span class="news-mark">${String(i + 1).padStart(2, '0')}</span><div><h4>${n.title || 'Untitled headline'}</h4><p>${n.summary || 'No summary supplied.'}</p><a href="${n.url || '#'}" target="_blank" rel="noopener">Read source ↗</a></div></div>`).join(''); el('newsStatus').textContent = 'LIVE NEWS'; el('newsStatus').className = 'status live'; el('newsPipeline').textContent = 'Connected to the configured server-side news adapter.' }).catch(() => { el('newsStatus').textContent = 'SOURCE LINKS READY' }) }
+                  async function renderNews() {
+                    const endpoint = localStorage.getItem('dronacharyaNewsEndpoint');
+                    if (!endpoint) return;
+                    el('newsStatus').textContent = 'FETCHING';
+                    try {
+                      const response = await fetch(endpoint);
+                      if (!response.ok) throw new Error('News request failed');
+                      const data = await response.json();
+                      const items = Array.isArray(data.items) ? data.items.slice(0, 6) : [];
+                      if (!items.length) return;
+                      const feed = el('newsFeed');
+                      feed.replaceChildren();
+                      items.forEach((item, index) => {
+                        const article = document.createElement('div'); article.className = 'news';
+                        const mark = document.createElement('span'); mark.className = 'news-mark'; mark.textContent = String(index + 1).padStart(2, '0');
+                        const content = document.createElement('div');
+                        const title = document.createElement('h4'); title.textContent = String(item.title || 'Untitled headline');
+                        const summary = document.createElement('p'); summary.textContent = String(item.summary || 'No summary supplied.');
+                        content.append(title, summary);
+                        try {
+                          const source = new URL(String(item.url || ''));
+                          if (source.protocol === 'https:' || source.protocol === 'http:') { const link = document.createElement('a'); link.href = source.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Read source ↗'; content.append(link); }
+                        } catch (_) {}
+                        article.append(mark, content); feed.append(article);
+                      });
+                      el('newsStatus').textContent = 'LIVE NEWS'; el('newsStatus').className = 'status live';
+                    } catch (_) { el('newsStatus').textContent = 'SOURCE LINKS READY'; }
+                  }
                   function refresh() { renderCrop(); loadWeather(); loadMarket(); renderNews() }
                   ['stateSelect', 'cropSelect'].forEach(id => el(id).addEventListener('change', renderCrop)); el('refreshBtn').addEventListener('click', refresh); el('locationInput').addEventListener('keydown', e => { if (e.key === 'Enter') loadWeather() }); el('marketEndpoint').addEventListener('change', loadMarket); el('watchBtn').addEventListener('click', () => { const key = 'dronacharyaWatchlist'; const list = JSON.parse(localStorage.getItem(key) || '[]'); const item = { crop: el('cropSelect').value, state: el('stateSelect').value }; if (!list.some(x => x.crop === item.crop && x.state === item.state)) list.push(item); localStorage.setItem(key, JSON.stringify(list)); toast(`${crops[item.crop].name} added to your local watchlist.`) }); renderCrop(); renderChart();
          </script>

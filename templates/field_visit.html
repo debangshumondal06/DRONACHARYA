@@ -5,7 +5,7 @@
          <meta charset="utf-8">
          <meta name="viewport" content="width=device-width,initial-scale=1">
          <meta name="description" content="DRONACHARYA field visit booking and agricultural diagnostic testing.">
-         <title>Field Visit | DRONACHARYA</title>
+         <title>Crop Condition Visit | DRONACHARYA</title>
          <link rel="preconnect" href="https://fonts.googleapis.com">
          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
          <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"
@@ -793,26 +793,19 @@
                            }
                   }
          </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand-system.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/mark.svg') }}">
 </head>
 
 <body>
          <div class="ribbon"><span class="dot"></span><strong>FIELD VISIT / DIAGNOSTIC DESK</strong><span>Book a field
                            scientist for evidence-led yield improvement.</span></div>
-         <header class="topbar"><a class="brand-mark" href="index.html"><span class="glyph">D</span><span
-                                    class="brand-text"><span class="brand">DRONACHARYA</span><span
-                                             class="tagline">AGRICULTURE INTELLIGENCE</span></span></a>
-                  <nav class="nav"><a href="index.html">Home</a><a class="active"
-                                    href="field_visit.html">Field visit</a><a
-                                    href="estimate_yield.html">Estimate yield</a><a
-                                    href="store.html">Store</a></nav><a class="top-action"
-                           href="login.html">Log in</a>
-         </header>
+         {% include '_nav.html' %}
          <main class="page">
                   <section class="head">
                            <p class="eyebrow">REQUEST / 02 — ON-FIELD DIAGNOSTICS</p>
-                           <h1>Bring the lab<br><em>to your field.</em></h1>
-                           <p>Choose the tests that matter, anchor the visit to your live location, and share the field
-                                    signals that will help our agronomy team prepare a focused diagnostic report.</p>
+                           <h1>Capture the evidence<br><em>behind the lot.</em></h1>
+                           <p>Record crop-condition signals such as grade, moisture and visible damage to strengthen the post-harvest decision. Visit requests and tests remain illustrative prototype workflows.</p>
                   </section>
                   <div class="workspace">
                            <div class="main">

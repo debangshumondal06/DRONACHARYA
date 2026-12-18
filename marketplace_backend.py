@@ -2,6 +2,7 @@ import sqlite3
 
 from flask import Blueprint, jsonify, request, session
 
+import geniffy_memory
 from database import get_connection
 
 marketplace_bp = Blueprint("marketplace", __name__)
@@ -92,7 +93,14 @@ def list_products():
             """,
             (user_id if user_id is not None else -1,),
         ).fetchall()
-    return jsonify([dict(row) for row in rows])
+    # Contact details are private: include them only for the listing owner.
+    products = []
+    for row in rows:
+        product = dict(row)
+        if product["seller_id"] != user_id:
+            product["seller_contact"] = None
+        products.append(product)
+    return jsonify(products)
 
 
 @marketplace_bp.post("/api/products")
@@ -321,6 +329,12 @@ def create_order():
             connection.commit()
     except (ValueError, TypeError, sqlite3.Error) as exc:
         return jsonify({"error": str(exc) or "Could not place the order."}), 400
+
+    geniffy_memory.remember(
+        user_id,
+        geniffy_memory.note_order(order_id, total, len(selected)),
+        kind="order",
+    )
 
     return jsonify(
         {"order_id": order_id, "message": "Order placed successfully."}
